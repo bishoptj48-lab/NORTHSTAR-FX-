@@ -258,6 +258,7 @@ hr {
 .mb-0 { margin-bottom: 0; }
 .mb-4 { margin-bottom: var(--ns-space-4); }
 .hidden { display: none !important; }
+body.guard-pending .app-shell { visibility: hidden; }
 
 /* --------------------------------------------------------------------------
    4. Header & Public Navigation
