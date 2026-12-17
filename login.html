@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in — NorthStar FX</title>
+  <meta name="description" content="Sign in to your NorthStar FX student or admin account." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="auth-shell">
+    <div class="card auth-card stack">
+      <div>
+        <h1 style="font-size: 1.75rem;">Welcome back</h1>
+        <p class="mb-0">Log in to continue your forex education.</p>
+      </div>
+
+      <div id="auth-status"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email address</label>
+          <input id="login-email" name="email" class="form-input" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <div class="flex justify-between items-center">
+            <label class="form-label" for="login-password">Password</label>
+            <a class="text-xs" href="forgot-password.html">Forgot password?</a>
+          </div>
+          <input id="login-password" name="password" class="form-input" type="password" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+
+        <button id="login-submit" class="btn btn-primary btn-block" type="submit">Log in</button>
+      </form>
+
+      <p class="text-sm text-center mb-0">
+        New to NorthStar FX? <a href="register.html">Create a free account</a>
+      </p>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/public-nav.js"></script>
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

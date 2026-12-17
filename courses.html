@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses — NorthStar FX</title>
+  <meta name="description" content="Explore NorthStar FX forex courses from beginner fundamentals to risk management." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="section">
+    <div class="container stack-lg">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="badge badge-blue mb-4">Curriculum</span>
+          <h1>Forex Education Courses</h1>
+          <p class="mb-0">Structured tracks designed for steady, disciplined learning. Educational content only.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter courses by level">
+          <button class="btn btn-primary btn-sm" type="button" data-level="all">All levels</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-level="beginner">Beginner</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-level="intermediate">Intermediate</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-level="advanced">Advanced</button>
+        </div>
+      </div>
+
+      <div id="preview-notice"></div>
+      <div id="courses-grid" class="grid grid-2"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/public-nav.js"></script>
+  <script type="module" src="js/pages/courses.js"></script>
+</body>
+</html>

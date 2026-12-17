@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — NorthStar FX</title>
+  <meta name="description" content="Register for a NorthStar FX student account to access free preview lessons and memberships." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="auth-shell">
+    <div class="card auth-card stack">
+      <div>
+        <h1 style="font-size: 1.75rem;">Start learning</h1>
+        <p class="mb-0">Create your NorthStar FX student account.</p>
+      </div>
+
+      <div id="auth-status"></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full name</label>
+          <input id="reg-name" name="fullName" class="form-input" type="text" autocomplete="name" required maxlength="120" placeholder="Sarah Namukasa" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email address</label>
+          <input id="reg-email" name="email" class="form-input" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <input id="reg-password" name="password" class="form-input" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters" />
+          <div class="form-hint">Minimum 8 characters. Use a unique password.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-checkbox-wrap">
+            <input id="reg-terms" name="acceptTerms" type="checkbox" required />
+            <span>
+              I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>,
+              <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and
+              <a href="risk.html" target="_blank" rel="noopener">Risk Disclosure</a>, and understand NorthStar FX is education only.
+            </span>
+          </label>
+        </div>
+
+        <button id="register-submit" class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+
+      <p class="text-sm text-center mb-0">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/public-nav.js"></script>
+  <script type="module" src="js/pages/register.js"></script>
+</body>
+</html>

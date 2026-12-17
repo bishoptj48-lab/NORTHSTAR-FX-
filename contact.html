@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — NorthStar FX</title>
+  <meta name="description" content="Contact the NorthStar FX academy team with questions about memberships or courses." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="section">
+    <div class="container container-narrow stack-lg">
+      <div>
+        <span class="badge badge-blue mb-4">Get in Touch</span>
+        <h1>Contact NorthStar FX</h1>
+        <p>Have a question about courses, subscriptions, or manual payment verification? Send us a message below.</p>
+      </div>
+
+      <section class="card">
+        <div id="contact-status" class="mb-4"></div>
+        <form id="contact-form" novalidate>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="contact-name">Full name</label>
+              <input id="contact-name" name="name" class="form-input" type="text" required maxlength="120" placeholder="Alex Kato" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-email">Email address</label>
+              <input id="contact-email" name="email" class="form-input" type="email" required maxlength="180" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" class="form-input" type="text" required maxlength="180" placeholder="Question about membership" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" class="form-textarea" required maxlength="2000" placeholder="How can we help?"></textarea>
+          </div>
+
+          <button id="contact-submit" type="submit" class="btn btn-primary">Send message</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/public-nav.js"></script>
+  <script type="module" src="js/pages/contact.js"></script>
+</body>
+</html>

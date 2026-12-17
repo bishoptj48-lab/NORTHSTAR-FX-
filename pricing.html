@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — NorthStar FX</title>
+  <meta name="description" content="Choose a monthly or yearly subscription plan for NorthStar FX forex education." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="section">
+    <div class="container stack-lg">
+      <div class="text-center container-narrow" style="margin-inline: auto;">
+        <span class="badge badge-blue mb-4">Membership</span>
+        <h1>Simple, Transparent Pricing</h1>
+        <p>Full access to all published forex courses, written study notes, quizzes, audio briefings, and live classes.</p>
+
+        <div class="billing-toggle mt-4" role="group" aria-label="Billing interval">
+          <button type="button" id="toggle-all" aria-pressed="true">All Plans</button>
+          <button type="button" id="toggle-month" aria-pressed="false">Monthly</button>
+          <button type="button" id="toggle-year" aria-pressed="false">Yearly</button>
+        </div>
+      </div>
+
+      <div id="pricing-notice"></div>
+      <div id="plans-grid" class="grid grid-2 container-narrow" style="margin-inline: auto; width: 100%;"></div>
+
+      <div class="card container-narrow text-center" style="margin-inline: auto; width: 100%;">
+        <p class="text-sm mb-0">
+          Payments are currently verified manually via bank transfer or mobile money so learners worldwide can subscribe without card barriers.
+          Automated gateway support is coming soon.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/public-nav.js"></script>
+  <script type="module" src="js/pages/pricing.js"></script>
+</body>
+</html>
