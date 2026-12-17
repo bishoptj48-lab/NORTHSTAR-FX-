@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificates — NorthStar FX</title>
+  <meta name="description" content="View and print your NorthStar FX course completion certificates." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+      <main class="app-main stack-lg">
+        <div class="no-print flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="mb-0">Certificates</h1>
+            <p class="mb-0">Printable course completion certificates issued by NorthStar FX.</p>
+          </div>
+          <button id="print-btn" class="btn btn-secondary btn-sm hidden" type="button">Print certificate</button>
+        </div>
+        <div id="certificates-list" class="stack-lg"></div>
+      </main>
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="../js/pages/app-certificates.js"></script>
+</body>
+</html>

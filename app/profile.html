@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — NorthStar FX</title>
+  <meta name="description" content="Manage your NorthStar FX profile, timezone, and password." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+      <main class="app-main stack-lg">
+        <div>
+          <h1 class="mb-0">Profile Settings</h1>
+          <p class="mb-0">Keep your name, country, local timezone, and password up to date.</p>
+        </div>
+
+        <div id="profile-alert"></div>
+
+        <form id="profile-form" class="card stack" novalidate>
+          <h2 class="card-title">Personal Details</h2>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="prof-name">Full name</label>
+              <input id="prof-name" name="full_name" class="form-input" type="text" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-email">Email</label>
+              <input id="prof-email" class="form-input" type="email" disabled />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-country">Country</label>
+              <input id="prof-country" name="country" class="form-input" type="text" placeholder="Uganda" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-tz">Timezone</label>
+              <input id="prof-tz" name="timezone" class="form-input" type="text" placeholder="Africa/Kampala" />
+            </div>
+          </div>
+          <div>
+            <button id="prof-save-btn" class="btn btn-primary" type="submit">Save profile</button>
+          </div>
+        </form>
+
+        <form id="password-form" class="card stack" novalidate>
+          <h2 class="card-title">Change Password</h2>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="pw-new">New password</label>
+              <input id="pw-new" name="password" class="form-input" type="password" minlength="8" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pw-confirm">Confirm new password</label>
+              <input id="pw-confirm" name="confirm" class="form-input" type="password" minlength="8" required />
+            </div>
+          </div>
+          <div>
+            <button id="pw-save-btn" class="btn btn-secondary" type="submit">Update password</button>
+          </div>
+        </form>
+      </main>
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="../js/pages/app-profile.js"></script>
+</body>
+</html>

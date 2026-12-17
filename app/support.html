@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — NorthStar FX</title>
+  <meta name="description" content="Open and track support tickets with the NorthStar FX team." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+      <main class="app-main stack-lg">
+        <div>
+          <h1 class="mb-0">Student Support</h1>
+          <p class="mb-0">Need help with billing, access, or lessons? Open a ticket below.</p>
+        </div>
+
+        <div id="support-alert"></div>
+
+        <form id="ticket-form" class="card stack" novalidate>
+          <h2 class="card-title">Open a New Ticket</h2>
+          <div class="form-group mb-0">
+            <label class="form-label" for="t-subject">Subject</label>
+            <input id="t-subject" name="subject" class="form-input" type="text" required placeholder="Question about payment verification" />
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label" for="t-body">Message</label>
+            <textarea id="t-body" name="body" class="form-textarea" required placeholder="Describe your issue..."></textarea>
+          </div>
+          <div>
+            <button id="t-btn" class="btn btn-primary" type="submit">Submit ticket</button>
+          </div>
+        </form>
+
+        <div id="tickets-list" class="stack"></div>
+      </main>
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="../js/pages/app-support.js"></script>
+</body>
+</html>

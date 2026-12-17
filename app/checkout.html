@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Checkout — NorthStar FX</title>
+  <meta name="description" content="Complete your NorthStar FX subscription payment." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-main stack-lg">
+        <div>
+          <a class="text-sm" href="billing.html">← Back to Billing</a>
+          <h1 class="mb-0 mt-2">Subscription Checkout</h1>
+          <p class="mb-0">Follow the payment instructions below and submit your transaction reference for verification.</p>
+        </div>
+
+        <div id="checkout-alert"></div>
+        <div id="checkout-body" class="grid grid-2"></div>
+      </main>
+
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/app-checkout.js"></script>
+</body>
+</html>
