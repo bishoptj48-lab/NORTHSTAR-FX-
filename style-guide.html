@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Guide — NorthStar FX</title>
+  <meta name="description" content="Component and design token reference for NorthStar FX." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="section">
+    <div class="container stack-lg">
+      <div>
+        <span class="badge badge-blue mb-4">Design System</span>
+        <h1>NorthStar FX Style Guide</h1>
+        <p>Reference preview for colors, typography, buttons, cards, badges, forms, alerts, and tables.</p>
+      </div>
+
+      <section class="card stack">
+        <h2>Buttons</h2>
+        <div class="flex flex-wrap gap-3">
+          <button class="btn btn-primary" type="button">Primary</button>
+          <button class="btn btn-secondary" type="button">Secondary</button>
+          <button class="btn btn-ghost" type="button">Ghost</button>
+          <button class="btn btn-success" type="button">Success</button>
+          <button class="btn btn-danger" type="button">Danger</button>
+          <button class="btn btn-primary" type="button" disabled>Disabled</button>
+        </div>
+      </section>
+
+      <section class="card stack">
+        <h2>Badges &amp; Alerts</h2>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge badge-blue">Beginner</span>
+          <span class="badge badge-green">Active</span>
+          <span class="badge badge-amber">Pending</span>
+          <span class="badge badge-red">Suspended</span>
+          <span class="badge badge-muted">Draft</span>
+          <span class="badge badge-instructor">Instructor</span>
+        </div>
+        <div class="alert alert-info">Info alert: Educational content only. Not financial advice.</div>
+        <div class="alert alert-success">Success alert: Payment approved and access unlocked.</div>
+        <div class="alert alert-warning">Warning alert: Subscription expires in 3 days.</div>
+        <div class="alert alert-danger">Error alert: Duplicate transaction reference detected.</div>
+      </section>
+
+      <section class="card stack">
+        <h2>Forms &amp; Progress</h2>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label class="form-label" for="sg-email">Email address</label>
+            <input id="sg-email" class="form-input" type="email" placeholder="student@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sg-select">Course level</label>
+            <select id="sg-select" class="form-select">
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-4">
+            <span>Course progress</span>
+            <span>65%</span>
+          </div>
+          <div class="progress"><div class="progress-bar" style="width: 65%"></div></div>
+        </div>
+      </section>
+
+      <section class="card stack">
+        <h2>Table</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>NSFX-8KQ2M9</code></td>
+                <td>Monthly Pro</td>
+                <td>$29.00</td>
+                <td><span class="badge badge-amber">Pending</span></td>
+              </tr>
+              <tr>
+                <td><code>NSFX-4TR9P1</code></td>
+                <td>Yearly Pro</td>
+                <td>$290.00</td>
+                <td><span class="badge badge-green">Successful</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/public-nav.js"></script>
+</body>
+</html>

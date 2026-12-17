@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="NorthStar FX Logo">
+  <circle cx="32" cy="32" r="29" fill="#0a1330" stroke="#1f8fff" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="23" stroke="#1b2a5c" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <!-- Four-point compass star -->
+  <path d="M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5 Z" fill="#1f8fff"/>
+  <!-- Secondary diagonal compass points -->
+  <path d="M32 21 L34.5 29.5 L43 32 L34.5 34.5 L32 43 L29.5 34.5 L21 32 L29.5 29.5 Z" fill="#e8edf7" opacity="0.9"/>
+  <circle cx="32" cy="32" r="3.5" fill="#050914" stroke="#e8edf7" stroke-width="1.5"/>
+</svg>
