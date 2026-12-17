@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Settings — NorthStar FX Admin</title>
+  <meta name="description" content="Manage site settings and manual payment instructions." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+      <main class="app-main stack-lg">
+        <div>
+          <h1 class="mb-0">Site Settings</h1>
+          <p class="mb-0">Configure payment instructions shown to students at checkout, contact email, and maintenance mode.</p>
+        </div>
+        <div id="settings-alert"></div>
+        <form id="settings-form" class="card stack" novalidate>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="s-name">Site name</label>
+              <input id="s-name" name="site_name" class="form-input" type="text" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="s-email">Contact email</label>
+              <input id="s-email" name="contact_email" class="form-input" type="email" required />
+            </div>
+          </div>
+
+          <h2>Manual Payment Instructions</h2>
+          <div class="form-group">
+            <label class="form-label" for="s-pay-headline">Headline</label>
+            <input id="s-pay-headline" name="pay_headline" class="form-input" type="text" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="s-pay-inst">General instructions</label>
+            <textarea id="s-pay-inst" name="pay_instructions" class="form-textarea"></textarea>
+          </div>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="s-momo">Mobile Money details</label>
+              <input id="s-momo" name="mobile_money" class="form-input" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="s-bank">Bank transfer details</label>
+              <input id="s-bank" name="bank_details" class="form-input" type="text" />
+            </div>
+          </div>
+
+          <label class="form-checkbox-wrap">
+            <input type="checkbox" name="maintenance_mode" />
+            <span>Maintenance mode flag</span>
+          </label>
+
+          <div>
+            <button id="settings-save-btn" class="btn btn-primary" type="submit">Save settings</button>
+          </div>
+        </form>
+      </main>
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="../js/pages/admin-settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Overview — NorthStar FX</title>
+  <meta name="description" content="NorthStar FX Admin Dashboard Overview." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-main stack-lg">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="mb-0">Admin Overview</h1>
+            <p class="mb-0">Key academy metrics, recent signups, and pending payment reviews.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="payments.html">Review pending payments</a>
+        </div>
+
+        <div id="overview-stats" class="grid grid-4"></div>
+
+        <div class="grid grid-2">
+          <section class="card stack">
+            <div class="card-header">
+              <h2 class="card-title">Newest Signups</h2>
+              <a class="text-sm" href="users.html">All users →</a>
+            </div>
+            <div id="newest-signups"></div>
+          </section>
+
+          <section class="card stack">
+            <div class="card-header">
+              <h2 class="card-title">Recent Comments</h2>
+              <a class="text-sm" href="comments.html">Moderate →</a>
+            </div>
+            <div id="recent-comments"></div>
+          </section>
+        </div>
+      </main>
+
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/admin-overview.js"></script>
+</body>
+</html>

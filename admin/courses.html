@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses &amp; Modules — NorthStar FX Admin</title>
+  <meta name="description" content="Create, edit, publish, and organize courses, modules, and lessons." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-main stack-lg">
+        <div>
+          <h1 class="mb-0">Courses &amp; Curriculum</h1>
+          <p class="mb-0">Create courses, organize modules, and open individual lessons in the editor.</p>
+        </div>
+
+        <div id="courses-alert"></div>
+
+        <section class="card stack">
+          <h2 id="course-form-title" class="card-title">Create / Edit Course</h2>
+          <form id="course-form" class="grid grid-2" novalidate>
+            <input type="hidden" name="id" />
+            <div class="form-group">
+              <label class="form-label" for="c-title">Course title</label>
+              <input id="c-title" name="title" class="form-input" type="text" required placeholder="Forex Fundamentals" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-slug">URL slug</label>
+              <input id="c-slug" name="slug" class="form-input" type="text" required placeholder="forex-fundamentals" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-level">Level</label>
+              <select id="c-level" name="level" class="form-select">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+                <option value="all">All levels</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-order">Sort order</label>
+              <input id="c-order" name="sort_order" class="form-input" type="number" value="0" />
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label" for="c-desc">Description</label>
+              <textarea id="c-desc" name="description" class="form-textarea" placeholder="Accurate, educational description..."></textarea>
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-checkbox-wrap">
+                <input type="checkbox" name="is_published" />
+                <span>Published (visible on public Courses page)</span>
+              </label>
+            </div>
+            <div class="flex gap-2" style="grid-column: 1 / -1;">
+              <button id="course-save-btn" class="btn btn-primary" type="submit">Save course</button>
+              <button id="course-reset-btn" class="btn btn-ghost" type="button">Reset form</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="courses-tree" class="stack"></section>
+      </main>
+
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/admin-courses.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users — NorthStar FX Admin</title>
+  <meta name="description" content="Manage student and admin accounts." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-main stack-lg">
+        <div>
+          <h1 class="mb-0">Users</h1>
+          <p class="mb-0">Search students, suspend/unsuspend accounts, and inspect billing history.</p>
+        </div>
+
+        <div id="users-alert"></div>
+
+        <div class="card flex flex-wrap items-center justify-between gap-3">
+          <input id="user-search" class="form-input" type="search" placeholder="Search by name or email..." style="max-width: 300px;" aria-label="Search users" />
+          <select id="user-role-filter" class="form-select" style="max-width: 180px;" aria-label="Filter by role">
+            <option value="all">All roles</option>
+            <option value="student">Students</option>
+            <option value="admin">Admins</option>
+            <option value="super_admin">Super Admins</option>
+          </select>
+        </div>
+
+        <div id="users-table"></div>
+        <div id="user-history-panel"></div>
+      </main>
+
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/admin-users.js"></script>
+</body>
+</html>

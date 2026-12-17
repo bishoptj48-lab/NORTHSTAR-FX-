@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Sessions — NorthStar FX Admin</title>
+  <meta name="description" content="Schedule and manage live classes." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+      <main class="app-main stack-lg">
+        <div>
+          <h1 class="mb-0">Live Sessions</h1>
+          <p class="mb-0">Schedule Zoom, Google Meet, or YouTube Live classes (times stored in UTC).</p>
+        </div>
+        <div id="live-alert"></div>
+        <section class="card">
+          <h2 class="card-title mb-4">Create / Edit Live Session</h2>
+          <form id="live-form" class="grid grid-2" novalidate>
+            <input type="hidden" name="id" />
+            <div class="form-group">
+              <label class="form-label" for="ls-title">Title</label>
+              <input id="ls-title" name="title" class="form-input" type="text" required placeholder="Weekly Market Structure Q&amp;A" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ls-start">Starts at (local time)</label>
+              <input id="ls-start" name="starts_at" class="form-input" type="datetime-local" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ls-duration">Duration (minutes)</label>
+              <input id="ls-duration" name="duration_minutes" class="form-input" type="number" value="60" min="10" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ls-status">Status</label>
+              <select id="ls-status" name="status" class="form-select">
+                <option value="scheduled">Scheduled</option>
+                <option value="live">Live now</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label" for="ls-url">Join URL (Zoom / Google Meet / YouTube Live)</label>
+              <input id="ls-url" name="join_url" class="form-input" type="url" required placeholder="https://meet.google.com/..." />
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label" for="ls-desc">Description</label>
+              <textarea id="ls-desc" name="description" class="form-textarea"></textarea>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button id="live-save-btn" class="btn btn-primary" type="submit">Save live session</button>
+            </div>
+          </form>
+        </section>
+        <div id="live-list"></div>
+      </main>
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="../js/pages/admin-live.js"></script>
+</body>
+</html>

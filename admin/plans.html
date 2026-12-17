@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Plans — NorthStar FX Admin</title>
+  <meta name="description" content="Manage NorthStar FX subscription plans and pricing." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-main stack-lg">
+        <div>
+          <h1 class="mb-0">Subscription Plans</h1>
+          <p class="mb-0">Create and update monthly or yearly plans shown on Pricing.</p>
+        </div>
+
+        <div id="plans-alert"></div>
+
+        <section class="card">
+          <h2 class="card-title mb-4">Add / Edit Plan</h2>
+          <form id="plan-form" class="grid grid-2" novalidate>
+            <input type="hidden" name="id" />
+            <div class="form-group">
+              <label class="form-label" for="p-name">Plan name</label>
+              <input id="p-name" name="name" class="form-input" type="text" required placeholder="Monthly Academy" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p-price">Price (cents, e.g. 2900 = $29)</label>
+              <input id="p-price" name="price_cents" class="form-input" type="number" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p-currency">Currency</label>
+              <input id="p-currency" name="currency" class="form-input" type="text" value="USD" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p-interval">Interval</label>
+              <select id="p-interval" name="interval" class="form-select">
+                <option value="month">Monthly</option>
+                <option value="year">Yearly</option>
+              </select>
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label" for="p-desc">Description</label>
+              <input id="p-desc" name="description" class="form-input" type="text" />
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label" for="p-features">Features (one per line)</label>
+              <textarea id="p-features" name="features" class="form-textarea" placeholder="All 4 core courses&#10;Weekly live classes"></textarea>
+            </div>
+            <div class="flex flex-wrap gap-4" style="grid-column: 1 / -1;">
+              <label class="form-checkbox-wrap">
+                <input type="checkbox" name="is_recommended" />
+                <span>Highlight as Best Value</span>
+              </label>
+              <label class="form-checkbox-wrap">
+                <input type="checkbox" name="is_active" checked />
+                <span>Active (visible on Pricing)</span>
+              </label>
+            </div>
+            <div class="flex gap-2" style="grid-column: 1 / -1;">
+              <button id="plan-save-btn" class="btn btn-primary" type="submit">Save plan</button>
+              <button id="plan-reset-btn" class="btn btn-ghost" type="button">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="plans-list"></div>
+      </main>
+
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/admin-plans.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comments &amp; Reports — NorthStar FX Admin</title>
+  <meta name="description" content="Moderate lesson comments and review student reports." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+      <main class="app-main stack-lg">
+        <div>
+          <h1 class="mb-0">Comments &amp; Moderation</h1>
+          <p class="mb-0">Review reported comments, hide offensive posts, or delete permanently.</p>
+        </div>
+        <div id="mod-alert"></div>
+        <section class="stack">
+          <h2>Reported Comments</h2>
+          <div id="reports-list"></div>
+        </section>
+        <section class="stack">
+          <h2>Recent Lesson Comments</h2>
+          <div id="comments-list"></div>
+        </section>
+      </main>
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="../js/pages/admin-comments.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payments Review — NorthStar FX Admin</title>
+  <meta name="description" content="Approve or reject manual subscription payments." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="guard-pending">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="app-content-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main class="app-main stack-lg">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="mb-0">Payments</h1>
+            <p class="mb-0">Verify manual receipts, approve access, or reject with a reason.</p>
+          </div>
+          <button id="export-csv-btn" class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+        </div>
+
+        <div id="payments-alert"></div>
+
+        <div class="card flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter payments">
+            <button class="btn btn-primary btn-sm" type="button" data-status="pending">Pending</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-status="successful">Successful</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-status="failed">Failed</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-status="all">All</button>
+          </div>
+          <input id="payment-search" class="form-input" type="search" placeholder="Search reference, tx ID, email..." style="max-width: 280px;" aria-label="Search payments" />
+        </div>
+
+        <div id="payments-list"></div>
+      </main>
+
+      <footer id="app-footer" class="site-footer"></footer>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/admin-payments.js"></script>
+</body>
+</html>
