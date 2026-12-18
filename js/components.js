@@ -220,9 +220,21 @@ export function renderAppFooter() {
     el("div", { className: "footer-bottom" }, [
       el("span", { textContent: `© ${new Date().getFullYear()} NorthStar FX — Educational content only. Not financial advice.` }),
       el("span", {}, [
+        el("a", { href: `${prefix}about.html`, textContent: "About" }),
+        " · ",
+        el("a", { href: `${prefix}courses.html`, textContent: "Courses" }),
+        " · ",
+        el("a", { href: `${prefix}pricing.html`, textContent: "Pricing" }),
+        " · ",
+        el("a", { href: `${prefix}faq.html`, textContent: "FAQ" }),
+        " · ",
+        el("a", { href: `${prefix}contact.html`, textContent: "Contact" }),
+        " · ",
         el("a", { href: `${prefix}terms.html`, textContent: "Terms" }),
         " · ",
         el("a", { href: `${prefix}privacy.html`, textContent: "Privacy" }),
+        " · ",
+        el("a", { href: `${prefix}refund.html`, textContent: "Refund" }),
         " · ",
         el("a", { href: `${prefix}risk.html`, textContent: "Risk Disclosure" }),
       ]),
@@ -253,6 +265,7 @@ export function renderAppChrome(mode, { profile, onSignOut, onSearch } = {}) {
     { href: "live.html", label: "Live Classes" },
     { href: "certificates.html", label: "Certificates" },
     { href: "billing.html", label: "Billing & Plan" },
+    { href: "checkout.html", label: "Checkout" },
     { href: "profile.html", label: "Profile" },
     { href: "support.html", label: "Support" },
   ];
@@ -284,6 +297,12 @@ export function renderAppChrome(mode, { profile, onSignOut, onSearch } = {}) {
     backdrop.addEventListener("click", closeSidebar);
   }
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sidebar?.classList.contains("is-open")) {
+      closeSidebar();
+    }
+  });
+
   if (sidebar) {
     clearEl(sidebar);
 
@@ -313,9 +332,17 @@ export function renderAppChrome(mode, { profile, onSignOut, onSearch } = {}) {
       );
     }
 
-    // Add quick switch link if user is an admin viewing student pages (or vice versa)
+    // Add Back to website link and role switch link
+    nav.append(el("hr"));
+    nav.append(
+      el("a", {
+        className: "sidebar-link",
+        href: `${prefix}index.html`,
+        textContent: "← Back to website",
+      })
+    );
+
     if (mode === "student" && profile && (profile.role === "admin" || profile.role === "super_admin")) {
-      nav.append(el("hr"));
       nav.append(
         el("a", {
           className: "sidebar-link",
@@ -324,7 +351,6 @@ export function renderAppChrome(mode, { profile, onSignOut, onSearch } = {}) {
         })
       );
     } else if (mode === "admin") {
-      nav.append(el("hr"));
       nav.append(
         el("a", {
           className: "sidebar-link",
@@ -340,7 +366,7 @@ export function renderAppChrome(mode, { profile, onSignOut, onSearch } = {}) {
       el("button", {
         type: "button",
         className: "btn btn-ghost btn-sm btn-block",
-        textContent: "Sign out",
+        textContent: "Log out",
         onClick: () => {
           if (typeof onSignOut === "function") onSignOut();
         },
@@ -352,7 +378,7 @@ export function renderAppChrome(mode, { profile, onSignOut, onSearch } = {}) {
 
   if (topbar) {
     clearEl(topbar);
-    const left = el("div", { className: "flex items-center gap-3" }, [
+    const left = el("div", { className: "flex items-center gap-3", style: "flex: 1; min-width: 0;" }, [
       el("button", {
         type: "button",
         className: "btn btn-secondary btn-sm sidebar-toggle-btn",

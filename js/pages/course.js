@@ -63,7 +63,7 @@ async function loadCourse() {
       container.append(
         el("div", {
           className: "alert alert-info",
-          textContent: "Preview mode: Connect Supabase in js/config.js to load live courses and open free-preview lessons.",
+          textContent: "Supabase is not connected yet. See docs/SETUP.md. (Showing sample syllabus preview.)",
         })
       );
     }

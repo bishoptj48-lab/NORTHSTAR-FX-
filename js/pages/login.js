@@ -38,7 +38,7 @@ if (errParam === "suspended") {
 
     if (profile?.status === "active") {
       const next = getQueryParam("next");
-      if (next && next.startsWith("/")) {
+      if (next && !next.startsWith("//") && !next.includes(":") && /^[a-zA-Z0-9_./?=&%-]+$/.test(next)) {
         window.location.replace(next);
       } else {
         window.location.replace(
@@ -78,7 +78,7 @@ form?.addEventListener("submit", async (e) => {
   try {
     const { profile } = await loginWithEmail({ email, password });
     const next = getQueryParam("next");
-    if (next && next.startsWith("/")) {
+    if (next && !next.startsWith("//") && !next.includes(":") && /^[a-zA-Z0-9_./?=&%-]+$/.test(next)) {
       window.location.replace(next);
       return;
     }

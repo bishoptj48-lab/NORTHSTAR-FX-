@@ -137,10 +137,11 @@ export async function fetchLessonDetail(lessonId, userId) {
           .order("sort_order")
       : { data: [] };
 
-  // Attempt to read protected lesson row (RLS returns null if unauthorized)
+  // Attempt to read protected lesson row (RLS returns null if unauthorized).
+  // Omit stream_video_id so raw Cloudflare Video UIDs never reach the browser.
   const { data: lessonRow, error: lessonErr } = await supabase
     .from("lessons")
-    .select("id, module_id, title, description, stream_video_id, duration_seconds, notes_markdown, audio_path, is_free_preview, is_published")
+    .select("id, module_id, title, description, duration_seconds, notes_markdown, audio_path, is_free_preview, is_published")
     .eq("id", lessonId)
     .maybeSingle();
 

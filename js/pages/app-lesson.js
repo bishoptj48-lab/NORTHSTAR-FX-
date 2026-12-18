@@ -263,20 +263,6 @@ async function renderDiscussion(sectionEl, lessonIdVal) {
  */
 async function mountVideoPlayer(playerWrap, lesson) {
   clearEl(playerWrap);
-
-  if (!lesson.stream_video_id) {
-    playerWrap.append(
-      el("div", { className: "player-placeholder" }, [
-        el("h3", { textContent: "Video coming soon" }),
-        el("p", {
-          className: "mb-0",
-          textContent: "Written notes and study resources below are ready for you.",
-        }),
-      ])
-    );
-    return;
-  }
-
   playerWrap.append(el("span", { className: "spinner" }));
 
   try {
@@ -288,7 +274,7 @@ async function mountVideoPlayer(playerWrap, lesson) {
           el("h3", { textContent: "Video coming soon" }),
           el("p", {
             className: "mb-0",
-            textContent: res?.message || "Cloudflare Stream signing keys are not configured yet.",
+            textContent: res?.message || "Written notes and study resources below are ready for you.",
           }),
         ])
       );
@@ -296,8 +282,11 @@ async function mountVideoPlayer(playerWrap, lesson) {
     }
 
     clearEl(playerWrap);
+    const embedSrc = res.account_id
+      ? `https://customer-${encodeURIComponent(res.account_id)}.cloudflarestream.com/${encodeURIComponent(res.token)}/iframe`
+      : `https://iframe.videodelivery.net/${encodeURIComponent(res.token)}`;
     const iframe = el("iframe", {
-      src: `https://iframe.videodelivery.net/${encodeURIComponent(res.token)}`,
+      src: embedSrc,
       allow: "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;",
       allowfullscreen: "true",
       title: lesson.title,

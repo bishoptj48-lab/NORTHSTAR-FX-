@@ -86,7 +86,7 @@ async function loadCourses() {
     if (isPreviewFallback) {
       showAlert(
         notice,
-        "Showing sample curriculum preview because Supabase keys are not set in js/config.js yet.",
+        "Supabase is not connected yet. See docs/SETUP.md. (Showing sample curriculum preview.)",
         "info"
       );
     }

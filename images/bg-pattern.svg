@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glow1" cx="78%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#1f8fff" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#1560d6" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="15%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#1f8fff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1b2a5c" stroke-width="0.7" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Deep navy-black base -->
+  <rect width="1440" height="900" fill="#050914"/>
+  <rect width="1440" height="900" fill="url(#grid)"/>
+  <rect width="1440" height="900" fill="url(#glow1)"/>
+  <rect width="1440" height="900" fill="url(#glow2)"/>
+
+  <!-- Faint market trajectory line -->
+  <path d="M 0 670 L 180 620 L 310 645 L 470 530 L 620 560 L 790 430 L 950 460 L 1140 310 L 1310 340 L 1440 245"
+        fill="none" stroke="#1f8fff" stroke-width="1.6" stroke-opacity="0.18"/>
+
+  <!-- Faint candlestick silhouettes -->
+  <g stroke="#1f8fff" stroke-opacity="0.16" fill="#1f8fff" fill-opacity="0.08" stroke-width="1.5">
+    <line x1="160" y1="570" x2="160" y2="675"/><rect x="152" y="595" width="16" height="52" rx="2"/>
+    <line x1="230" y1="590" x2="230" y2="690"/><rect x="222" y="615" width="16" height="42" rx="2"/>
+    <line x1="300" y1="550" x2="300" y2="660"/><rect x="292" y="575" width="16" height="55" rx="2"/>
+    <line x1="440" y1="490" x2="440" y2="600"/><rect x="432" y="515" width="16" height="48" rx="2"/>
+    <line x1="510" y1="505" x2="510" y2="625"/><rect x="502" y="530" width="16" height="60" rx="2"/>
+    <line x1="740" y1="395" x2="740" y2="510"/><rect x="732" y="420" width="16" height="55" rx="2"/>
+    <line x1="810" y1="370" x2="810" y2="495"/><rect x="802" y="395" width="16" height="64" rx="2"/>
+    <line x1="990" y1="350" x2="990" y2="470"/><rect x="982" y="380" width="16" height="52" rx="2"/>
+    <line x1="1120" y1="275" x2="1120" y2="395"/><rect x="1112" y="300" width="16" height="58" rx="2"/>
+    <line x1="1190" y1="250" x2="1190" y2="360"/><rect x="1182" y="275" width="16" height="48" rx="2"/>
+  </g>
+
+  <!-- Subtle North Star accent -->
+  <g transform="translate(1240, 145)" opacity="0.28">
+    <circle cx="0" cy="0" r="34" fill="none" stroke="#1f8fff" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <path d="M 0 -24 L 5 -5 L 24 0 L 5 5 L 0 24 L -5 5 L -24 0 L -5 -5 Z" fill="#1f8fff"/>
+    <circle cx="0" cy="0" r="3" fill="#e8edf7"/>
+  </g>
+</svg>

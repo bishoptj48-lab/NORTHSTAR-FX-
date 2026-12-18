@@ -67,10 +67,23 @@ body {
   display: flex;
   flex-direction: column;
   font-family: var(--ns-font);
-  background-color: var(--ns-black);
+  background: var(--ns-black) url("../images/bg-pattern.svg") center / cover no-repeat fixed;
   color: var(--ns-silver);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+body.admin-body {
+  background:
+    linear-gradient(rgba(5, 9, 20, 0.90), rgba(5, 9, 20, 0.90)),
+    var(--ns-black) url("../images/bg-pattern.svg") center / cover no-repeat fixed;
+}
+
+@media (max-width: 799px) {
+  body,
+  body.admin-body {
+    background-attachment: scroll;
+  }
 }
 
 main {
@@ -129,6 +142,12 @@ li + li {
 code, pre {
   font-family: var(--ns-mono);
   font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 hr {
@@ -177,6 +196,10 @@ hr {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  body,
+  body.admin-body {
+    background-attachment: scroll;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -202,7 +225,8 @@ hr {
 }
 
 .section-alt {
-  background-color: var(--ns-navy);
+  background-color: rgba(10, 19, 48, 0.82);
+  backdrop-filter: blur(8px);
   border-top: 1px solid var(--ns-line);
   border-bottom: 1px solid var(--ns-line);
 }
@@ -258,7 +282,7 @@ hr {
 .mb-0 { margin-bottom: 0; }
 .mb-4 { margin-bottom: var(--ns-space-4); }
 .hidden { display: none !important; }
-body.guard-pending .app-shell { visibility: hidden; }
+body.guard-pending .app-shell { display: none; }
 
 /* --------------------------------------------------------------------------
    4. Header & Public Navigation
@@ -323,7 +347,13 @@ body.guard-pending .app-shell { visibility: hidden; }
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-  color: var(--ns-silver);
+  color: #ffffff;
+}
+
+.nav-links a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom: 2px solid var(--ns-blue);
+  padding-bottom: 2px;
 }
 
 .nav-actions {
@@ -336,19 +366,23 @@ body.guard-pending .app-shell { visibility: hidden; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.85rem;
   background: var(--ns-navy);
   border: 1px solid var(--ns-line);
   border-radius: var(--ns-radius-sm);
   color: var(--ns-silver);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .mobile-menu {
   display: none;
   border-top: 1px solid var(--ns-line);
-  background: var(--ns-navy);
+  background: rgba(10, 19, 48, 0.97);
   padding: var(--ns-space-4);
 }
 
@@ -373,13 +407,18 @@ body.guard-pending .app-shell { visibility: hidden; }
   border-bottom: 1px solid rgba(27, 42, 92, 0.5);
 }
 
+.mobile-menu a[aria-current="page"] {
+  color: #7cc0ff;
+  font-weight: 700;
+}
+
 .mobile-menu-actions {
   display: flex;
   flex-direction: column;
   gap: var(--ns-space-2);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 800px) {
   .nav-links,
   .nav-actions {
     display: flex;
@@ -411,6 +450,13 @@ body.guard-pending .app-shell { visibility: hidden; }
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
 }
+
+@media (max-width: 480px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
 .btn:hover {
   text-decoration: none;
 }
@@ -422,7 +468,7 @@ body.guard-pending .app-shell { visibility: hidden; }
 }
 
 .btn-primary {
-  background-color: var(--ns-blue);
+  background-color: #1672e0;
   color: #ffffff;
 }
 .btn-primary:hover {
@@ -452,11 +498,11 @@ body.guard-pending .app-shell { visibility: hidden; }
 }
 
 .btn-danger {
-  background-color: var(--ns-red);
+  background-color: #dc2626;
   color: #ffffff;
 }
 .btn-danger:hover {
-  background-color: #dc2626;
+  background-color: #b91c1c;
   color: #ffffff;
 }
 
@@ -489,10 +535,11 @@ body.guard-pending .app-shell { visibility: hidden; }
    6. Cards & Course / Pricing / Stat Cards
    -------------------------------------------------------------------------- */
 .card {
-  background-color: var(--ns-navy);
+  background-color: rgba(10, 19, 48, 0.96);
   border: 1px solid var(--ns-line);
   border-radius: var(--ns-radius);
   padding: var(--ns-space-5);
+  overflow-wrap: break-word;
 }
 
 .card-compact {
@@ -752,7 +799,7 @@ body.guard-pending .app-shell { visibility: hidden; }
 }
 
 .badge-instructor {
-  background: var(--ns-blue);
+  background: var(--ns-blue-deep);
   color: #ffffff;
 }
 
@@ -966,9 +1013,12 @@ body.guard-pending .app-shell { visibility: hidden; }
 
 .billing-toggle {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
   background: var(--ns-navy);
   border: 1px solid var(--ns-line);
-  border-radius: var(--ns-radius-pill);
+  border-radius: var(--ns-radius);
   padding: 4px;
   gap: 4px;
 }
@@ -977,15 +1027,15 @@ body.guard-pending .app-shell { visibility: hidden; }
   background: transparent;
   border: 0;
   color: var(--ns-muted);
-  padding: 0.45rem 1rem;
-  border-radius: var(--ns-radius-pill);
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--ns-radius-sm);
   font-weight: 600;
   font-size: 0.88rem;
   cursor: pointer;
 }
 
 .billing-toggle button[aria-pressed="true"] {
-  background: var(--ns-blue);
+  background: #1672e0;
   color: #ffffff;
 }
 
@@ -1084,7 +1134,7 @@ body.guard-pending .app-shell { visibility: hidden; }
 .app-topbar {
   height: var(--ns-header-height);
   border-bottom: 1px solid var(--ns-line);
-  background: rgba(10, 19, 48, 0.85);
+  background: rgba(10, 19, 48, 0.92);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -1094,6 +1144,10 @@ body.guard-pending .app-shell { visibility: hidden; }
   position: sticky;
   top: 0;
   z-index: 150;
+}
+
+.app-topbar .form-input {
+  min-width: 0;
 }
 
 .app-main {
@@ -1241,7 +1295,8 @@ body.guard-pending .app-shell { visibility: hidden; }
    14. Footer & Mandatory Risk Notice
    -------------------------------------------------------------------------- */
 .site-footer {
-  background: var(--ns-navy);
+  background: rgba(10, 19, 48, 0.84);
+  backdrop-filter: blur(8px);
   border-top: 1px solid var(--ns-line);
   padding-top: var(--ns-space-6);
   padding-bottom: var(--ns-space-5);

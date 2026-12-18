@@ -1,6 +1,6 @@
 /**
  * Pricing page controller.
- * Loads subscription_plans from Supabase and renders monthly/yearly toggle.
+ * Loads subscription_plans from Supabase and supports Monthly / 3 Months / Yearly filtering.
  */
 
 import { fetchActivePlans } from "../api/public-api.js";
@@ -20,17 +20,25 @@ const grid = qs("#plans-grid");
 const notice = qs("#pricing-notice");
 const btnAll = qs("#toggle-all");
 const btnMonth = qs("#toggle-month");
+const btnQuarter = qs("#toggle-quarter");
 const btnYear = qs("#toggle-year");
 
 let plans = [];
 let selectedInterval = "all";
 let isLoggedIn = false;
 
+function formatIntervalLabel(interval) {
+  if (interval === "quarter") return "3 months";
+  if (interval === "year") return "year";
+  return "month";
+}
+
 function setToggleState(interval) {
   selectedInterval = interval;
-  btnAll.setAttribute("aria-pressed", String(interval === "all"));
-  btnMonth.setAttribute("aria-pressed", String(interval === "month"));
-  btnYear.setAttribute("aria-pressed", String(interval === "year"));
+  btnAll?.setAttribute("aria-pressed", String(interval === "all"));
+  btnMonth?.setAttribute("aria-pressed", String(interval === "month"));
+  btnQuarter?.setAttribute("aria-pressed", String(interval === "quarter"));
+  btnYear?.setAttribute("aria-pressed", String(interval === "year"));
   renderPlans();
 }
 
@@ -41,13 +49,13 @@ function renderPlans() {
       : plans.filter((p) => p.interval === selectedInterval);
 
   if (visible.length === 0) {
-    renderEmptyState(grid, "No plans available", "Check back shortly for membership options.");
+    renderEmptyState(grid, "No plans available", "Try selecting 'All Plans' or check back shortly.");
     return;
   }
 
   clearEl(grid);
   for (const plan of visible) {
-    const isRecommended = plan.interval === "year" || plan.is_recommended;
+    const isRecommended = Boolean(plan.is_recommended);
     const features = Array.isArray(plan.features) ? plan.features : [];
     const checkoutUrl = `app/checkout.html?plan=${encodeURIComponent(plan.id)}`;
     const ctaHref = isLoggedIn
@@ -64,11 +72,11 @@ function renderPlans() {
     }, [
       el("div", { className: "flex items-center justify-between gap-2 mb-4" }, [
         el("h2", { className: "mb-0", textContent: plan.name }),
-        isRecommended ? el("span", { className: "badge badge-blue", textContent: "Best Value" }) : null,
+        isRecommended ? el("span", { className: "badge badge-blue", textContent: "Recommended" }) : null,
       ]),
       el("div", { className: "mb-4" }, [
         el("span", { className: "price-amount", textContent: formatMoney(plan.price_cents, plan.currency) }),
-        el("span", { className: "price-period", textContent: ` / ${plan.interval}` }),
+        el("span", { className: "price-period", textContent: ` / ${formatIntervalLabel(plan.interval)}` }),
       ]),
       el("p", { textContent: plan.description || "" }),
       featureUl,
@@ -85,7 +93,7 @@ function renderPlans() {
 }
 
 async function initPricing() {
-  renderLoadingSkeleton(grid, 2);
+  renderLoadingSkeleton(grid, 3);
 
   if (supabase) {
     try {
@@ -102,7 +110,7 @@ async function initPricing() {
     if (isPreviewFallback) {
       showAlert(
         notice,
-        "Showing sample plans because Supabase is not configured yet in js/config.js.",
+        "Supabase is not connected yet. See docs/SETUP.md. (Showing sample plans.)",
         "info"
       );
     }
@@ -112,8 +120,9 @@ async function initPricing() {
   }
 }
 
-btnAll.addEventListener("click", () => setToggleState("all"));
-btnMonth.addEventListener("click", () => setToggleState("month"));
-btnYear.addEventListener("click", () => setToggleState("year"));
+btnAll?.addEventListener("click", () => setToggleState("all"));
+btnMonth?.addEventListener("click", () => setToggleState("month"));
+btnQuarter?.addEventListener("click", () => setToggleState("quarter"));
+btnYear?.addEventListener("click", () => setToggleState("year"));
 
 initPricing();

@@ -1,16 +1,58 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us — NorthStar FX</title>
+  <title>Contact Us â€” NorthStar FX</title>
   <meta name="description" content="Contact the NorthStar FX academy team with questions about memberships or courses." />
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header id="site-header" class="site-header"></header>
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo-icon.svg" alt="" width="34" height="34" />
+        <span>NorthStar FX</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions" data-auth-nav>
+        <a class="btn btn-ghost btn-sm" href="login.html">Log in</a>
+        <a class="btn btn-primary btn-sm" href="register.html">Start learning</a>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+        ☰ Menu
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+      <div class="mobile-menu-actions" data-auth-nav-mobile>
+        <a class="btn btn-ghost btn-block" href="login.html">Log in</a>
+        <a class="btn btn-primary btn-block" href="register.html">Start learning</a>
+      </div>
+    </div>
+  </header>
 
   <main id="main-content" class="section">
     <div class="container container-narrow stack-lg">
@@ -21,6 +63,7 @@
       </div>
 
       <section class="card">
+        <div data-supabase-notice class="mb-4"></div>
         <div id="contact-status" class="mb-4"></div>
         <form id="contact-form" novalidate>
           <div class="grid grid-2">
@@ -49,8 +92,59 @@
       </section>
     </div>
   </main>
+  <footer id="site-footer" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand mb-4" href="index.html">
+            <img src="images/logo-icon.svg" alt="" width="30" height="30" />
+            <span>NorthStar FX</span>
+          </a>
+          <p class="text-sm mt-2">
+            Learn forex. Trade smarter. Structured online forex education for learners worldwide.
+          </p>
+        </div>
 
-  <footer id="site-footer" class="site-footer"></footer>
+        <div>
+          <div class="footer-heading">Academy</div>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Support</div>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Student Login</a></li>
+            <li><a href="register.html">Start learning</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Legal</div>
+          <ul class="footer-links">
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="refund.html">Refund</a></li>
+            <li><a href="risk.html">Risk Disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="risk-notice" role="note" aria-label="Risk Disclosure">
+        <strong>Risk Notice:</strong> Foreign exchange (forex) trading carries a high level of risk and may not be suitable for all investors. You could lose part or all of your invested capital. All courses, videos, notes, discussions, and live classes on NorthStar FX are strictly for <strong>educational purposes only</strong> and do not constitute financial, investment, or trading advice. NorthStar FX is not a broker and does not execute trades or manage funds.
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> NorthStar FX. All rights reserved.</span>
+        <span>Educational content only. Not financial advice.</span>
+      </div>
+    </div>
+  </footer>
   <script type="module" src="js/public-nav.js"></script>
   <script type="module" src="js/pages/contact.js"></script>
 </body>

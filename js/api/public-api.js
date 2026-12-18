@@ -87,8 +87,8 @@ const PREVIEW_COURSES = [
 const PREVIEW_PLANS = [
   {
     id: "plan-monthly",
-    name: "Monthly Academy",
-    description: "Flexible month-to-month access to every course, quiz, and live Q&A session.",
+    name: "Monthly Plan",
+    description: "Sample plan (editable in admin). Flexible month-to-month access to all forex courses and live Q&A.",
     price_cents: 2900,
     currency: "USD",
     interval: "month",
@@ -101,18 +101,33 @@ const PREVIEW_PLANS = [
     ],
   },
   {
+    id: "plan-quarter",
+    name: "3-Month Plan",
+    description: "Sample plan (editable in admin). Three continuous months of structured forex study.",
+    price_cents: 7900,
+    currency: "USD",
+    interval: "quarter",
+    is_recommended: true,
+    features: [
+      "Everything in Monthly Plan",
+      "3 continuous months of access",
+      "Lesson quizzes & explanations",
+      "Weekly live educational classes",
+    ],
+  },
+  {
     id: "plan-yearly",
-    name: "Annual Academy",
-    description: "Full-year access at two months free compared to monthly billing.",
+    name: "Yearly Plan",
+    description: "Sample plan (editable in admin). Twelve full months of academy membership.",
     price_cents: 29000,
     currency: "USD",
     interval: "year",
-    is_recommended: true,
+    is_recommended: false,
     features: [
-      "Everything in Monthly Academy",
-      "2 months free vs monthly plan",
-      "Priority Q&A in live classes",
+      "Everything in 3-Month Plan",
+      "12 months full academy access",
       "Course completion certificates",
+      "Priority Q&A in live classes",
     ],
   },
 ];
@@ -200,7 +215,7 @@ export async function fetchActivePlans() {
 
   const { data, error } = await supabase
     .from("subscription_plans")
-    .select("id, name, description, price_cents, currency, interval, features, sort_order")
+    .select("id, name, description, price_cents, currency, interval, features, is_recommended, sort_order")
     .eq("is_active", true)
     .order("sort_order", { ascending: true });
 

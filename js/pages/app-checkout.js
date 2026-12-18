@@ -96,7 +96,13 @@ async function init() {
       el("div", { className: "stack-sm text-sm" }, [
         instructions.mobile_money ? el("div", { className: "text-silver", textContent: instructions.mobile_money }) : null,
         instructions.bank_details ? el("div", { className: "text-silver", textContent: instructions.bank_details }) : null,
-        el("div", { className: "text-xs text-muted", textContent: instructions.approval_window || "Verified manually within 24 hours." }),
+      ]),
+      el("div", { className: "alert alert-info mb-0" }, [
+        el("strong", { textContent: "When does access start? " }),
+        "Your subscription access starts as soon as your payment is confirmed by an admin. ",
+        el("span", {
+          textContent: `Expected waiting time: ${instructions.approval_window || "Usually verified within 24 hours."}`,
+        }),
       ]),
     ]);
 

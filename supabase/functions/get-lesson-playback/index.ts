@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
 
     const { data: lesson } = await adminClient
       .from("lessons")
-      .select("id, stream_video_id, is_free_preview, is_published")
+      .select("id, stream_video_id, is_free_preview, is_published, modules(courses(is_published, deleted_at))")
       .eq("id", lessonId)
       .maybeSingle();
 
@@ -150,13 +150,19 @@ Deno.serve(async (req) => {
       });
     }
 
+    const course = (lesson as Record<string, unknown>)?.modules as
+      | { courses?: { is_published?: boolean; deleted_at?: string | null } }
+      | null;
+    const coursePublished = Boolean(course?.courses?.is_published) && !course?.courses?.deleted_at;
+
     const isAdmin = profile.role === "admin" || profile.role === "super_admin";
     const { data: hasSub } = await adminClient.rpc("has_active_subscription", {
       p_user_id: user.id,
     });
 
     const authorized =
-      isAdmin || (lesson.is_published && (lesson.is_free_preview || Boolean(hasSub)));
+      isAdmin ||
+      (coursePublished && lesson.is_published && (lesson.is_free_preview || Boolean(hasSub)));
 
     if (!authorized) {
       return new Response(JSON.stringify({ error: "Active subscription required" }), {
@@ -167,6 +173,7 @@ Deno.serve(async (req) => {
 
     const cfKeyId = Deno.env.get("CLOUDFLARE_STREAM_KEY_ID");
     const cfPrivateKey = Deno.env.get("CLOUDFLARE_STREAM_PRIVATE_KEY");
+    const cfAccountId = Deno.env.get("CLOUDFLARE_ACCOUNT_ID") ?? null;
 
     if (!lesson.stream_video_id || !cfKeyId || !cfPrivateKey) {
       return new Response(
@@ -180,7 +187,7 @@ Deno.serve(async (req) => {
 
     const token = await signCloudflareStreamToken(lesson.stream_video_id, cfKeyId, cfPrivateKey);
 
-    return new Response(JSON.stringify({ token }), {
+    return new Response(JSON.stringify({ token, account_id: cfAccountId }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

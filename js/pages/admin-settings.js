@@ -24,6 +24,7 @@ async function loadSettings() {
     form.pay_instructions.value = pay.instructions || "";
     form.mobile_money.value = pay.mobile_money || "";
     form.bank_details.value = pay.bank_details || "";
+    form.approval_window.value = pay.approval_window || "Payments are verified manually within 24 hours.";
   } catch (err) {
     showAlert(alertBox, err.message || "Could not load settings.", "danger");
   }
@@ -42,7 +43,7 @@ form?.addEventListener("submit", async (e) => {
         instructions: form.pay_instructions.value.trim(),
         mobile_money: form.mobile_money.value.trim(),
         bank_details: form.bank_details.value.trim(),
-        approval_window: "Payments are verified manually within 24 hours.",
+        approval_window: form.approval_window.value.trim() || "Payments are verified manually within 24 hours.",
       }),
     ]);
     showAlert(alertBox, "Settings saved.", "success");

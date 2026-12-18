@@ -59,7 +59,10 @@ form?.addEventListener("submit", async (e) => {
   try {
     const data = await registerStudent({ fullName, email, password });
     if (data.session) {
-      const next = getQueryParam("next");
+      let next = getQueryParam("next");
+      if (!next || next.startsWith("//") || next.includes(":") || !/^[a-zA-Z0-9_./?=&%-]+$/.test(next)) {
+        next = null;
+      }
       window.location.replace(next || "app/dashboard.html");
       return;
     }
