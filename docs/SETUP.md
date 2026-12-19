@@ -37,7 +37,7 @@ Choose **Option A (Recommended)** to push all tables, RLS rules, functions, and 
    ```bash
    supabase db push
    ```
-   This runs `001_schema.sql`, `002_rls.sql`, `003_functions.sql`, `004_seed.sql`, and `005_fixes.sql` automatically in numeric order.
+   This runs `001_schema.sql`, `002_rls.sql`, `003_functions.sql`, `004_seed.sql`, `005_fixes.sql`, and `006_grants.sql` automatically in numeric order.
 5. **Deploy the Edge Functions:**
    ```bash
    supabase functions deploy get-lesson-playback
@@ -58,6 +58,7 @@ If you prefer not to install the CLI:
    3. `supabase/migrations/003_functions.sql`
    4. `supabase/migrations/004_seed.sql`
    5. `supabase/migrations/005_fixes.sql`
+   6. `supabase/migrations/006_grants.sql`
 
 > Wait for **"Success"** after each file before moving to the next one.
 

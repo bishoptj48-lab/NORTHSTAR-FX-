@@ -10,8 +10,8 @@
 export const CONFIG = {
   // Replace these two values with your own Supabase project credentials.
   // Find them in Supabase Dashboard -> Project Settings -> API.
-  SUPABASE_URL: "YOUR_SUPABASE_URL",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY",
+ SUPABASE_URL: "https://zmamiflvlmbnjigjbnza.supabase.co",
+ SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InptYW1pZmx2bG1ibmppZ2pibnphIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1ODM1MTIsImV4cCI6MjExMzE1OTUxMn0.99GlRP_k6u5MMpgBU9fxWIz9neZTOcqy06RFCqRdBng",
 
   SITE_NAME: "NorthStar FX",
   SITE_TAGLINE: "Learn forex. Trade smarter.",

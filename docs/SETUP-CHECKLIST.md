@@ -5,12 +5,13 @@ Tick each box in order from start to finish.
 ## Part 1: Supabase Project & Database
 - [ ] **Create Supabase project** at [https://supabase.com](https://supabase.com) and save your **Database Password**.
 - [ ] **Copy your Project Ref** (`Project Settings -> General -> Reference ID`) for CLI commands.
-- [ ] **Run all 5 database migrations in order** (either via `supabase db push` or manually in SQL Editor):
+- [ ] **Run all 6 database migrations in order** (either via `supabase db push` or manually in SQL Editor):
   - [ ] `supabase/migrations/001_schema.sql`
   - [ ] `supabase/migrations/002_rls.sql`
   - [ ] `supabase/migrations/003_functions.sql`
   - [ ] `supabase/migrations/004_seed.sql`
   - [ ] `supabase/migrations/005_fixes.sql`
+  - [ ] `supabase/migrations/006_grants.sql`
 - [ ] **Create 3 Storage buckets** in **Storage -> New bucket**:
   - [ ] `lesson-resources` (**Private** — Public unchecked)
   - [ ] `payment-proofs` (**Private** — Public unchecked)

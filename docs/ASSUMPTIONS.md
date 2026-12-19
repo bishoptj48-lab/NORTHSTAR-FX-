@@ -12,7 +12,7 @@
 ---
 
 ## What Requires Owner Configuration Before Launch
-- Run migrations (`001_schema.sql` through `005_fixes.sql`) and create the 3 Storage buckets (`lesson-resources`, `payment-proofs`, `avatars`).
+- Run migrations (`001_schema.sql` through `006_grants.sql`) and create the 3 Storage buckets (`lesson-resources`, `payment-proofs`, `avatars`).
 - Paste your real Supabase Project URL and `anon` key in `js/config.js`.
 - Promote your owner account to `super_admin` in Supabase SQL Editor (`docs/SETUP.md`).
 - Replace sample prices in `admin/plans.html` and add real Mobile Money / Equity Bank instructions + expected waiting time in `admin/settings.html`.
